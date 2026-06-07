@@ -10,6 +10,26 @@
 | 架构 | aarch64 (ARM64) |
 | 交叉编译器 | Linaro GCC 6.3.1 |
 
+## 串口连接板卡
+
+```bash
+# 查看串口设备
+ls /dev/ttyUSB* /dev/ttyACM*
+
+# 连接 (泰山派 fiq-debugger 波特率 1500000)
+picocom -b 1500000 /dev/ttyUSB0
+
+# 如果没装 picocom
+sudo apt install picocom
+```
+
+| 按键 | 作用 |
+|------|------|
+| `Ctrl+A` `Ctrl+X` | 退出 picocom |
+| `Ctrl+A` `Ctrl+H` | 帮助 |
+
+> **注意**: 泰山派调试串口波特率是 **1.5M** (1500000)，不是常见的 115200。
+
 ## 编译
 
 ```bash
